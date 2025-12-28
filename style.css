@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+body{display:flex;background:#f7f9fc;color:#222;}
+
+/* Sidebar */
+.sidebar{
+  width:240px;background:#fff;height:100vh;padding:25px;position:fixed;
+  border-right:1px solid #e3e5e9;
+}
+.brand{display:flex;gap:8px;align-items:center;font-size:22px;font-weight:600;margin-bottom:20px;}
+.menu li{
+  list-style:none;padding:12px;border-radius:10px;margin-bottom:8px;cursor:pointer;
+  display:flex;gap:10px;align-items:center;transition:.3s;
+}
+.menu li.active,.menu li:hover{background:#e8f0fe;color:#1a73e8;font-weight:500;}
+
+/* Main Panel */
+.main-panel{margin-left:240px;padding:35px 40px;width:100%;}
+.page-title{font-size:28px;font-weight:600;margin-bottom:25px;}
+.hidden{display:none;}
+
+/* ===== BIG DASHBOARD BOXES ===== */
+.stats-container{
+  display:flex;
+  gap:35px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+.box{
+  flex:1;
+  min-width:300px;
+  height:230px;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 6px 20px rgba(0,0,0,.08);
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  transition:.3s;
+}
+
+.box:hover{
+  transform:translateY(-6px);
+  box-shadow:0 8px 24px rgba(0,0,0,.12);
+}
+
+.box h2{
+  font-size:50px;
+  font-weight:700;
+  color:#1a73e8;
+  margin-bottom:10px;
+}
+
+.box p{
+  font-size:20px;
+  font-weight:500;
+  color:#444;
+}
+
+/* Form */
+.card{background:white;border-radius:14px;padding:25px;box-shadow:0 4px 15px rgba(0,0,0,.08);margin-bottom:20px;}
+.form-card input,.form-card select{
+  width:100%;padding:12px;border-radius:10px;border:1px solid #d6d6d6;margin-bottom:12px;
+}
+
+/* Button */
+.btn{padding:12px 18px;border:none;border-radius:8px;cursor:pointer;font-weight:500;}
+.primary{background:#1a73e8;color:white;}
+.primary:hover{background:#0d57b5;}
+
+/* Table */
+.table-card{overflow-x:auto;}
+.search{
+  float:right;padding:8px;border-radius:8px;border:1px solid #ccc;margin-bottom:10px;
+}
+table{width:100%;border-collapse:collapse;margin-top:10px;}
+table th,table td{padding:12px;border-bottom:1px solid #ececec;}

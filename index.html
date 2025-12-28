@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Material To-Do Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet" />
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <h2 class="brand"><span class="material-symbols-rounded">task</span>TodoApp</h2>
+  <ul class="menu">
+    <li onclick="openPage('dashboard')" id="nav-dashboard" class="active">
+      <span class="material-symbols-rounded">dashboard</span>Dashboard
+    </li>
+    <li onclick="openPage('addTask')" id="nav-addTask">
+      <span class="material-symbols-rounded">add_circle</span>Add Task
+    </li>
+    <li onclick="openPage('viewTask')" id="nav-viewTask">
+      <span class="material-symbols-rounded">visibility</span>View Tasks
+    </li>
+    <li onclick="openPage('completedTask')" id="nav-completedTask">
+      <span class="material-symbols-rounded">verified</span>Completed
+    </li>
+  </ul>
+</aside>
+
+
+<!-- Main Panel -->
+<main class="main-panel">
+
+  <!-- Dashboard Page -->
+  <section id="dashboard" class="page active">
+    <h1 class="page-title">Dashboard</h1>
+
+    <div class="stats-container">
+      <div class="box">
+        <h2 id="totalTasks">0</h2>
+        <p>Total Tasks</p>
+      </div>
+      <div class="box">
+        <h2 id="completedTasks">0</h2>
+        <p>Completed</p>
+      </div>
+      <div class="box">
+        <h2 id="pendingTasks">0</h2>
+        <p>Pending</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Add Task Page -->
+  <section id="addTask" class="page hidden">
+    <h1 class="page-title">Add Task</h1>
+    <div class="card form-card">
+      <input type="text" id="taskTitle" placeholder="Enter task title">
+      <input type="text" id="taskDescription" placeholder="Enter task description">
+
+      <select id="taskCategory">
+        <option>General</option>
+        <option>Work</option>
+        <option>Study</option>
+        <option>Personal</option>
+        <option>Shopping</option>
+      </select>
+
+      <button class="btn primary" onclick="addTask()">
+        <span class="material-symbols-rounded">add</span> Add Task
+      </button>
+    </div>
+  </section>
+
+
+  <!-- View Task Page -->
+  <section id="viewTask" class="page hidden">
+    <h1 class="page-title">Your Tasks</h1>
+    <div class="card table-card">
+      <input type="text" class="search" placeholder="Search..." onkeyup="searchTask(this.value)">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th><th>Description</th><th>Category</th><th width="120">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="taskList"></tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- Completed Page -->
+  <section id="completedTask" class="page hidden">
+    <h1 class="page-title">Completed Tasks</h1>
+    <div class="card table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th><th>Category</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="completedList"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
